@@ -1,0 +1,31 @@
+{
+  "name": "@farcaster/frame-core",
+  "version": "0.0.19",
+  "main": "dist/index.js",
+  "module": "esm/index.js",
+  "scripts": {
+    "clean": "rm -rf dist esm",
+    "prebuild": "npm run clean",
+    "build": "pnpm build:cjs & pnpm build:esm",
+    "build:cjs": "tsc -p tsconfig.node.json",
+    "build:esm": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist",
+    "esm",
+    "src"
+  ],
+  "devDependencies": {
+    "@farcaster/tsconfig": "workspace:*",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "ox": "^0.4.0",
+    "zod": "^3.23.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
