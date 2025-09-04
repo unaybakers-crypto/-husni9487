@@ -1,0 +1,24 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vocs dev",
+    "build": "vocs build",
+    "preview": "vocs preview"
+  },
+  "dependencies": {
+    "@farcaster/frame-core": "workspace:*",
+    "@farcaster/frame-node": "workspace:*",
+    "@farcaster/frame-sdk": "workspace:*",
+    "@farcaster/frame-wagmi-connector": "workspace:*",
+    "react": "latest",
+    "react-dom": "latest",
+    "vocs": "latest",
+    "wagmi": "^2.14.12"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "typescript": "latest"
+  }
+}
