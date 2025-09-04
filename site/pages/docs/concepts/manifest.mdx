@@ -1,0 +1,118 @@
+---
+title: Manifest
+description: Permisionlessly publish your Mini App
+---
+
+import { Caption, HighlightLink } from '../../../components/index.ts';
+
+# Manifest
+
+A Manifest defines global metadata about a Mini App such as who the author is,
+what the app is called, and the icon to use for it. This data is used to to
+more deeply integrate into Farcaster clients and as well as be listed in Mini
+App Stores.
+
+<HighlightLink href="/docs/guides/publishing" title="Learn how to create a Manifest in our Publishing Guide" />
+
+
+## Format
+
+Manifests are JSON files hosted at `/.well-known/farcaster.json` on the [Fully
+Qualified Domain
+Name](https://en.wikipedia.org/wiki/Fully_qualified_domain_name) of the Mini
+App.
+
+
+## Schema
+
+| Property           | Type   | Required | Description                                      |
+|--------------------|--------|----------|--------------------------------------------------|
+| accountAssociation | object | Yes      | Verifies domain ownership to a Farcaster account |
+| frame              | object | Yes      | Metadata about the Mini App                      |
+
+### accountAssociation
+
+The account association verifies authorship of this domain to a Farcaster
+account.
+
+The value is set to the JSON representation of a [JSON Farcaster
+Signature](https://github.com/farcasterxyz/protocol/discussions/208) from the
+account's custody address with the following payload:
+
+```json
+{ domain: "<domain>" }
+```
+
+The `domain` value must exactly match the FQDN of where it is hosted.
+
+#### Schema
+
+| Property  | Type   | Required | Description               |
+|-----------|--------|----------|---------------------------|
+| header    | string | Yes      | base64 encoded JFS header |
+| payload   | string | Yes      | base64 encoded payload    |
+| signature | string | Yes      | base64 encoded signature  |
+
+
+#### Example
+
+```json
+{
+  "header": "eyJmaWQiOjM2MjEsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHgyY2Q4NWEwOTMyNjFmNTkyNzA4MDRBNkVBNjk3Q2VBNENlQkVjYWZFIn0",
+  "payload": "eyJkb21haW4iOiJ5b2luay5wYXJ0eSJ9",
+  "signature": "MHgwZmJiYWIwODg3YTU2MDFiNDU3MzVkOTQ5MDRjM2Y1NGUxMzVhZTQxOGEzMWQ5ODNhODAzZmZlYWNlZWMyZDYzNWY4ZTFjYWU4M2NhNTAwOTMzM2FmMTc1NDlmMDY2YTVlOWUwNTljNmZiNDUxMzg0Njk1NzBhODNiNjcyZWJjZTFi"
+}
+```
+
+### frame
+
+Metadata needed to by Hosts to distribute the Mini App.
+
+import ManifestAppConfigSchema from "../../../snippets/manifestAppConfigSchema.mdx"
+
+<ManifestAppConfigSchema />
+
+
+#### Example
+
+import ManifestAppConfigExample from "../../../snippets/manifestAppConfigExample.mdx"
+
+<ManifestAppConfigExample />
+
+
+## Example
+
+Example of a valid farcaster.json manifest:
+
+```json
+{
+  "accountAssociation": {
+    "header": "eyJmaWQiOjM2MjEsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHgyY2Q4NWEwOTMyNjFmNTkyNzA4MDRBNkVBNjk3Q2VBNENlQkVjYWZFIn0",
+    "payload": "eyJkb21haW4iOiJ5b2luay5wYXJ0eSJ9",
+    "signature": "MHgwZmJiYWIwODg3YTU2MDFiNDU3MzVkOTQ5MDRjM2Y1NGUxMzVhZTQxOGEzMWQ5ODNhODAzZmZlYWNlZWMyZDYzNWY4ZTFjYWU4M2NhNTAwOTMzM2FmMTc1NDlmMDY2YTVlOWUwNTljNmZiNDUxMzg0Njk1NzBhODNiNjcyZWJjZTFi"
+  },
+  "frame": {
+    "version": "1",
+    "name": "Yoink!",
+    "iconUrl": "https://yoink.party/logo.png",
+    "homeUrl": "https://yoink.party/framesV2/",
+    "imageUrl": "https://yoink.party/framesV2/opengraph-image",
+    "buttonTitle": "🚩 Start",
+    "splashImageUrl": "https://yoink.party/logo.png",
+    "splashBackgroundColor": "#f5f0ec",
+    "webhookUrl": "https://yoink.party/api/webhook"
+  }
+}
+```
+
+## Versioning
+
+Manifests will follow a simple versioning scheme where non-breaking
+changes can be added to the same version but a breaking change must accompany a
+version bump.
+
+
+## Caching
+
+Farcaster clients may cache the manifest for a Mini App but should provide a
+way for refreshing the manifest file.
