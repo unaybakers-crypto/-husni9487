@@ -1,0 +1,77 @@
+# @farcaster/frame-node
+
+## 0.0.11
+
+### Patch Changes
+
+- [#59](https://github.com/farcasterxyz/frames/pull/59) [`507da38`](https://github.com/farcasterxyz/frames/commit/507da38b26340827c3d6958c7ef66ae07faa4cdd) Thanks [@deodad](https://github.com/deodad)! - add zod dependency
+
+- [#68](https://github.com/farcasterxyz/frames/pull/68) [`937fc7c`](https://github.com/farcasterxyz/frames/commit/937fc7cecd66412077f790c92b12750b7ac3a99f) Thanks [@deodad](https://github.com/deodad)! - update dependencies
+
+- [#66](https://github.com/farcasterxyz/frames/pull/66) [`b7624a6`](https://github.com/farcasterxyz/frames/commit/b7624a69fac63f4a533848ec470430c66d8b03e2) Thanks [@deodad](https://github.com/deodad)! - remove unused devDependencies
+
+- Updated dependencies [[`2ada8e7`](https://github.com/farcasterxyz/frames/commit/2ada8e7b06dcc2b7b43363ffa619c0d19726a2f7), [`937fc7c`](https://github.com/farcasterxyz/frames/commit/937fc7cecd66412077f790c92b12750b7ac3a99f), [`b7624a6`](https://github.com/farcasterxyz/frames/commit/b7624a69fac63f4a533848ec470430c66d8b03e2), [`4cf0e2d`](https://github.com/farcasterxyz/frames/commit/4cf0e2d5fbf6cb577351e49df78bb946823e72be), [`0006dde`](https://github.com/farcasterxyz/frames/commit/0006dde9b1ad9046962f02178daa4cc7529f1df8)]:
+  - @farcaster/frame-core@0.0.22
+
+## 0.0.10
+
+### Patch Changes
+
+- Updated dependencies [1c4c66a]
+  - @farcaster/frame-core@0.0.21
+
+## 0.0.9
+
+### Patch Changes
+
+- Updated dependencies [6f9253d]
+- Updated dependencies [2a68a88]
+  - @farcaster/frame-core@0.0.20
+
+## 0.0.8
+
+### Patch Changes
+
+- 8fdafa4: add esm to frame-node package.json files
+
+## 0.0.7
+
+### Patch Changes
+
+- Updated dependencies [f5457ab]
+  - @farcaster/frame-core@0.0.19
+
+## 0.0.6
+
+### Patch Changes
+
+- Updated dependencies [27e8fca]
+  - @farcaster/frame-core@0.0.18
+
+## 0.0.5
+
+### Patch Changes
+
+- Updated dependencies [2a5ec00]
+  - @farcaster/frame-core@0.0.17
+
+## 0.0.4
+
+### Patch Changes
+
+- Updated dependencies [fdcc36a]
+  - @farcaster/frame-core@0.0.16
+
+## 0.0.3
+
+### Patch Changes
+
+- 9d3418a: Fix webhook parsing and skipped tests
+
+## 0.0.2
+
+### Patch Changes
+
+- 4f3341d: Add frame-node package
+- Updated dependencies [2e0e776]
+  - @farcaster/frame-core@0.0.15
